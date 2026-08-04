@@ -1,6 +1,6 @@
 # Import python packages
 import streamlit as st
-from snowflake.snowpark.context import get_active_session
+
 from snowflake.snowpark.functions import col, when_matched
 import os
 
@@ -12,7 +12,8 @@ st.write(
 )
 
 
-
+cnx = st.connection("snowflake")
+session = cnx.session()
 
 # Create a database connection to Snowflake
 #conn = st.connection("snowflake", ttl=os.getenv("SNOWFLAKE_CONNECTION_TTL"))
